@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn on Karl - SSC পরীক্ষা প্রস্তুতি</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Baloo+Da+2:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080e1a;
+      --bg2: #0f1f35;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --blue: #3b82f6;
+      --blue2: #1d4ed8;
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --red: #ef4444;
+      --orange: #f97316;
+      --gold: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --font: 'Hind Siliguri', sans-serif;
+      --display: 'Baloo Da 2', cursive;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); min-height:100vh; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes twinkle { from{opacity:.1} to{opacity:.9} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pop { 0%{transform:scale(.7);opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    @keyframes slideRight { from{width:0} to{width:var(--w)} }
+    @keyframes confetti { 0%{transform:translateY(-20px) rotate(0);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+    /* ── LAYOUT ── */
+    .screen { display:none; min-height:100vh; }
+    .screen.active { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; animation: fadeIn .35s ease; }
+    .stars-bg { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .star { position:absolute; background:white; border-radius:50%; }
+    .content { position:relative; z-index:1; width:100%; }
+
+    /* ── CARDS ── */
+    .card { background:var(--card); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:24px; padding:32px; }
+    .card-sm { border-radius:16px; padding:20px; }
+
+    /* ── BUTTONS ── */
+    button { font-family:var(--font); cursor:pointer; border:none; transition:all .2s; }
+    .btn { padding:14px 24px; border-radius:14px; font-weight:700; font-size:1rem; }
+    .btn-primary { background:linear-gradient(135deg,var(--blue),var(--blue2)); color:#fff; }
+    .btn-primary:hover { transform:scale(1.03); filter:brightness(1.1); }
+    .btn-ghost { background:rgba(255,255,255,.07); color:var(--muted); border:1px solid var(--border); }
+    .btn-ghost:hover { background:rgba(255,255,255,.12); color:var(--text); }
+    .btn-danger { background:rgba(239,68,68,.15); color:#fca5a5; border:1px solid rgba(239,68,68,.3); }
+    .btn-danger:hover { background:rgba(239,68,68,.25); }
+    .btn-block { width:100%; }
+    .btn-sm { padding:8px 16px; font-size:.85rem; border-radius:10px; }
+
+    /* ── INPUTS ── */
+    input, select { font-family:var(--font); width:100%; padding:13px 16px; border-radius:12px; border:2px solid var(--border); background:rgba(255,255,255,.07); color:var(--text); font-size:1rem; transition:all .3s; }
+    input:focus, select:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(59,130,246,.25); }
+    input::placeholder { color:rgba(255,255,255,.35); }
+    select option { background:#1e293b; color:var(--text); }
+    label { display:block; color:var(--muted); font-weight:600; font-size:.9rem; margin-bottom:6px; }
+    .form-group { margin-bottom:18px; }
+    .error-msg { color:#fc8181; font-size:.82rem; margin-top:5px; }
+
+    /* ── NAV ── */
+    .topnav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(8,14,26,.85); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; align-items:center; justify-content:space-between; }
+    .nav-logo { font-family:var(--display); font-size:1.3rem; color:#fff; text-shadow:0 0 20px rgba(99,179,237,.6); }
+    .nav-user { display:flex; align-items:center; gap:10px; }
+    .avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--cyan)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.95rem; }
+    .nav-name { color:var(--text); font-weight:600; font-size:.9rem; }
+
+    /* ── HERO ── */
+    .hero-icon { animation:float 4s ease-in-out infinite; font-size:72px; text-align:center; display:block; }
+    .hero-title { font-family:var(--display); font-size:clamp(2rem,8vw,3.2rem); color:#fff; text-align:center; text-shadow:0 0 40px rgba(99,179,237,.7); line-height:1.1; }
+    .hero-sub { color:var(--muted); font-size:1rem; text-align:center; margin-top:8px; }
+
+    /* ── PROGRESS ── */
+    .progress-bar { height:6px; background:rgba(255,255,255,.1); border-radius:10px; overflow:hidden; }
+    .progress-fill { height:100%; border-radius:10px; transition:width .5s ease; }
+
+    /* ── TIMER ── */
+    .timer-ring { position:relative; width:60px; height:60px; }
+    .timer-ring svg { transform:rotate(-90deg); }
+    .timer-ring-bg { fill:none; stroke:rgba(255,255,255,.1); stroke-width:4; }
+    .timer-ring-fill { fill:none; stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset 1s linear, stroke .3s; }
+    .timer-num { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; }
+
+    /* ── OPTIONS ── */
+    .opt-btn { width:100%; padding:15px 18px; background:rgba(255,255,255,.05); border:2px solid var(--border); border-radius:14px; color:var(--text); text-align:left; font-size:.98rem; font-weight:500; cursor:pointer; display:flex; align-items:center; gap:14px; transition:all .2s; }
+    .opt-btn:hover:not(.disabled) { background:rgba(99,179,237,.1); border-color:var(--blue); transform:translateX(4px); }
+    .opt-btn.correct { background:rgba(34,197,94,.18); border-color:var(--green); color:#86efac; }
+    .opt-btn.wrong { background:rgba(239,68,68,.18); border-color:var(--red); color:#fca5a5; }
+    .opt-btn.disabled { cursor:default; }
+    .opt-letter { background:rgba(255,255,255,.1); border-radius:8px; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; flex-shrink:0; }
+
+    /* ── LEADERBOARD ── */
+    .lb-row { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:14px; animation:fadeIn .4s ease both; }
+    .lb-row.top1 { border-color:rgba(251,191,36,.5); background:rgba(251,191,36,.08); }
+    .lb-row.top2 { border-color:rgba(148,163,184,.4); background:rgba(148,163,184,.06); }
+    .lb-row.top3 { border-color:rgba(180,130,80,.4); background:rgba(180,130,80,.06); }
+    .lb-rank { font-size:1.5rem; min-width:36px; text-align:center; }
+    .lb-info { flex:1; }
+    .lb-name { font-weight:700; }
+    .lb-meta { color:var(--muted); font-size:.78rem; margin-top:2px; }
+    .lb-score { font-family:var(--display); font-size:1.4rem; color:var(--blue); font-weight:800; }
+
+    /* ── CHAPTERS ── */
+    .chapter-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+    .chapter-card { background:var(--card); border:2px solid var(--border); border-radius:16px; padding:18px 14px; cursor:pointer; transition:all .25s; text-align:center; }
+    .chapter-card:hover { border-color:var(--blue); background:rgba(59,130,246,.08); transform:translateY(-3px); }
+    .chapter-card.selected { border-color:var(--blue); background:rgba(59,130,246,.18); }
+    .chapter-icon { font-size:2rem; margin-bottom:8px; }
+    .chapter-name { font-weight:700; font-size:.9rem; }
+    .chapter-count { color:var(--muted); font-size:.75rem; margin-top:4px; }
+
+    /* ── BADGES ── */
+    .badge { display:inline-flex; align-items:center; padding:4px 12px; border-radius:20px; font-size:.78rem; font-weight:700; }
+    .badge-green { background:rgba(34,197,94,.15); color:#86efac; }
+    .badge-blue { background:rgba(59,130,246,.15); color:#93c5fd; }
+    .badge-orange { background:rgba(249,115,22,.15); color:#fdba74; }
+    .badge-red { background:rgba(239,68,68,.15); color:#fca5a5; }
+    .badge-gold { background:rgba(251,191,36,.15); color:#fcd34d; }
+
+    /* ── MISC ── */
+    .divider { height:1px; background:var(--border); margin:20px 0; }
+    .text-muted { color:var(--muted); }
+    .text-sm { font-size:.85rem; }
+    .mt-1 { margin-top:8px; } .mt-2 { margin-top:16px; } .mt-3 { margin-top:24px; }
+    .flex { display:flex; } .items-center { align-items:center; } .justify-between { justify-content:space-between; }
+    .gap-1 { gap:8px; } .gap-2 { gap:14px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .text-center { text-align:center; }
+    .loader { width:40px; height:40px; border:4px solid var(--border); border-top-color:var(--blue); border-radius:50%; animation:spin .8s linear infinite; }
+    .confetti-piece { position:fixed; width:10px; height:10px; border-radius:2px; pointer-events:none; animation:confetti 3s forwards; }
+    .tabs { display:flex; gap:4px; background:rgba(255,255,255,.05); border-radius:12px; padding:4px; }
+    .tab { flex:1; padding:8px; border-radius:9px; text-align:center; cursor:pointer; font-weight:600; font-size:.88rem; color:var(--muted); border:none; background:transparent; font-family:var(--font); transition:all .2s; }
+    .tab.active { background:var(--blue); color:#fff; }
+    .empty-state { text-align:center; padding:48px 20px; color:var(--muted); }
+    .empty-icon { font-size:52px; margin-bottom:14px; }
+    .stat-pill { background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; }
+    .stat-val { font-family:var(--display); font-size:1.4rem; color:var(--blue); font-weight:800; }
+    .stat-lbl { color:var(--muted); font-size:.75rem; margin-top:2px; }
+    .notification { position:fixed; top:70px; right:16px; z-index:999; background:#1e293b; border:1px solid var(--border); border-radius:12px; padding:12px 18px; font-size:.88rem; box-shadow:0 8px 30px rgba(0,0,0,.4); animation:fadeIn .3s ease; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-track { background:transparent; } ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.2); border-radius:3px; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:480px) { .chapter-grid { grid-template-columns:1fr 1fr; } .grid-2 { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     STARS BACKGROUND
+══════════════════════════════════════════════ -->
+<div class="stars-bg" id="starsContainer"></div>
+
+<!-- ══════════════════════════════════════════════
+     TOP NAV (hidden until logged in)
+══════════════════════════════════════════════ -->
+<nav class="topnav" id="topNav" style="display:none">
+  <div class="nav-logo">📚 Learn on Karl</div>
+  <div class="nav-user">
+    <div class="avatar" id="navAvatar">?</div>
+    <span class="nav-name" id="navName"></span>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">বের হও</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 1: LANDING / LOGIN / REGISTER
+══════════════════════════════════════════════ -->
+<div class="screen active" id="screen-auth">
+  <div class="content" style="max-width:440px;width:100%">
+    <span class="hero-icon">📚</span>
+    <h1 class="hero-title" style="margin-top:8px">Learn on Karl</h1>
+    <p class="hero-sub">SSC পরীক্ষার সেরা প্রস্তুতি প্ল্যাটফর্ম ✨</p>
+
+    <div class="mt-3">
+      <div class="tabs" style="margin-bottom:20px">
+        <button class="tab active" onclick="switchTab('login')">লগইন</button>
+        <button class="tab" onclick="switchTab('register')">রেজিস্ট্রেশন</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginForm">
+        <div class="card">
+          <div class="form-group">
+            <label>ইউজারনেম</label>
+            <input type="text" id="loginUser" placeholder="তোমার ইউজারনেম লিখো">
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড</label>
+            <input type="password" id="loginPass" placeholder="পাসওয়ার্ড লিখো" onkeydown="if(event.key==='Enter')doLogin()">
+            <div class="error-msg" id="loginErr" style="display:none"></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="doLogin()">লগইন করো 🚀</button>
+          <p class="text-sm text-muted text-center mt-2">অ্যাকাউন্ট নেই? <a href="#" onclick="switchTab('register')" style="color:var(--blue)">রেজিস্ট্রেশন করো</a></p>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerForm" style="display:none">
+        <div class="card">
+          <div class="form-group">
+            <label>পুরো নাম</label>
+            <input type="text" id="regName" placeholder="তোমার পুরো নাম">
+          </div>
+          <div class="form-group">
+            <label>ইউজারনেম</label>
+            <input type="text" id="regUser" placeholder="একটা unique ইউজারনেম বেছে নাও">
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড</label>
+            <input type="password" id="regPass" placeholder="কমপক্ষে ৬ অক্ষর" onkeydown="if(event.key==='Enter')doRegister()">
+            <div class="error-msg" id="regErr" style="display:none"></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="doRegister()">অ্যাকাউন্ট তৈরি করো ✨</button>
+          <p class="text-sm text-muted text-center mt-2">আগেই অ্যাকাউন্ট আছে? <a href="#" onclick="switchTab('login')" style="color:var(--blue)">লগইন করো</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats teaser -->
+    <div class="grid-2 mt-3">
+      <div class="stat-pill"><div class="stat-val" id="totalQCount">১০০০+</div><div class="stat-lbl">প্রশ্ন</div></div>
+      <div class="stat-pill"><div class="stat-val" id="totalUsers">০</div><div class="stat-lbl">শিক্ষার্থী</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 2: HOME DASHBOARD
+══════════════════════════════════════════════ -->
+<div class="screen" id="screen-home" style="padding-top:80px;justify-content:flex-start">
+  <div class="content" style="max-width:700px;width:100%">
+    <div style="margin-bottom:24px">
+      <h2 style="font-family:var(--display);font-size:1.8rem">নমস্কার, <span id="homeWelcome" style="color:var(--blue)"></span>! 👋</h2>
+      <p class="text-muted">আজকে কোন অধ্যায়ে পড়তে চাও?</p>
+    </div>
+
+    <!-- My Stats -->
+    <div class="card mt-2" style="margin-bottom:20px">
+      <p style="font-weight:700;margin-bottom:14px">📊 তোমার পরিসংখ্যান</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="stat-pill"><div class="stat-val" id="myTotalExams">০</div><div class="stat-lbl">মোট পরীক্ষা</div></div>
+        <div class="stat-pill"><div class="stat-val" id="myBestScore">০%</div><div class="stat-lbl">সর্বোচ্চ স্কোর</div></div>
+        <div class="stat-pill"><div class="stat-val" id="myAvgScore">০%</div><div class="stat-lbl">গড় স্কোর</div></div>
+      </div>
+    </div>
+
+    <!-- Chapter selection -->
+    <div class="card">
+      <div class="flex items-center justify-between" style="margin-bottom:16px">
+        <p style="font-weight:700;font-size:1.05rem">📖 অধ্যায় বেছে নাও</p>
+        <span class="badge badge-blue" id="subjectBadge">গণিত</span>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+
+      <div class="divider"></div>
+
+      <div class="grid-2">
+        <div class="form-group" style="margin:0">
+          <label>প্রশ্ন সংখ্যা</label>
+          <select id="qCountSelect">
+            <option value="10">১০ প্রশ্ন</option>
+            <option value="20" selected>২০ প্রশ্ন</option>
+            <option value="30">৩০ প্রশ্ন</option>
+            <option value="50">৫০ প্রশ্ন</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>সময় প্রতি প্রশ্নে</label>
+          <select id="timeSelect">
+            <option value="15">১৫ সেকেন্ড</option>
+            <option value="20" selected>২০ সেকেন্ড</option>
+            <option value="30">৩০ সেকেন্ড</option>
+            <option value="60">৬০ সেকেন্ড</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="selectedChapters" class="mt-2 text-muted text-sm">কোনো অধ্যায় সিলেক্ট করো নি</div>
+
+      <button class="btn btn-primary btn-block mt-2" onclick="startExam()" id="startExamBtn" disabled style="opacity:.5">
+        পরীক্ষা শুরু করো 🚀
+      </button>
+    </div>
+
+    <!-- Quick nav -->
+    <div class="grid-2 mt-2">
+      <button class="btn btn-ghost" style="padding:14px;border-radius:14px;font-size:.95rem" onclick="showScreen('screen-leaderboard')">🏆 লিডারবোর্ড</button>
+      <button class="btn btn-ghost" style="padding:14px;border-radius:14px;font-size:.95rem" onclick="showScreen('screen-history')">📋 আমার ইতিহাস</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 3: QUIZ
+══════════════════════════════════════════════ -->
+<div class="screen" id="screen-quiz" style="padding-top:80px;justify-content:flex-start">
+  <div class="content" style="max-width:640px;width:100%">
+    <!-- Quiz Header -->
+    <div class="flex items-center justify-between" style="margin-bottom:14px">
+      <div>
+        <span class="badge badge-blue" id="quizChapterLabel">অধ্যায়</span>
+        <span class="text-muted text-sm" style="margin-left:8px" id="quizProgress">১/২০</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span style="color:var(--green);font-weight:700" id="quizScore">✅ ০</span>
+        <button class="btn btn-danger btn-sm" onclick="confirmQuit()">ছাড়ো</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-bar" style="margin-bottom:16px">
+      <div class="progress-fill" id="quizProgressBar" style="background:linear-gradient(90deg,var(--blue),var(--cyan));width:0%"></div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="card" id="questionCard" style="margin-bottom:16px">
+      <div class="flex items-center justify-between" style="margin-bottom:16px">
+        <span class="text-muted text-sm" id="qLabel">প্রশ্ন ১</span>
+        <div class="timer-ring">
+          <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle class="timer-ring-bg" cx="30" cy="30" r="26"/>
+            <circle class="timer-ring-fill" id="timerCircle" cx="30" cy="30" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-num" id="timerNum" style="color:var(--green)">20</div>
+        </div>
+      </div>
+      <p id="questionText" style="font-size:1.15rem;font-weight:600;line-height:1.7;margin-bottom:20px"></p>
+      <div id="optionsContainer" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+
+    <!-- Explanation box -->
+    <div id="explanationBox" class="card" style="display:none;margin-bottom:16px;border-color:rgba(99,179,237,.3)">
+      <p style="font-weight:700;color:var(--blue);margin-bottom:6px">💡 ব্যাখ্যা</p>
+      <p id="explanationText" class="text-sm" style="line-height:1.7;color:var(--muted)"></p>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="nextBtn" onclick="nextQuestion()" style="display:none">পরের প্রশ্ন ➡️</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 4: RESULT
+══════════════════════════════════════════════ -->
+<div class="screen" id="screen-result" style="padding-top:80px">
+  <div class="content" style="max-width:480px;width:100%;text-align:center">
+    <div id="resultEmoji" style="font-size:72px;animation:pop .6s ease"></div>
+    <h2 style="font-family:var(--display);font-size:2rem;margin-top:10px" id="resultName"></h2>
+
+    <div class="card mt-2">
+      <div style="font-family:var(--display);font-size:3.5rem;color:var(--blue);font-weight:800" id="resultScore"></div>
+      <div class="text-muted text-sm" id="resultMeta"></div>
+
+      <div class="progress-bar mt-2">
+        <div class="progress-fill" id="resultBar" style="background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+      </div>
+
+      <div id="resultRankBadge" class="mt-2"></div>
+
+      <div class="divider"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="stat-pill"><div class="stat-val" id="rCorrect">0</div><div class="stat-lbl">সঠিক</div></div>
+        <div class="stat-pill"><div class="stat-val" id="rWrong">0</div><div class="stat-lbl">ভুল</div></div>
+        <div class="stat-pill"><div class="stat-val" id="rSkipped">0</div><div class="stat-lbl">বাদ</div></div>
+      </div>
+    </div>
+
+    <!-- Review -->
+    <div class="card mt-2" style="text-align:left">
+      <p style="font-weight:700;margin-bottom:12px">📝 ভুল উত্তরগুলো দেখো</p>
+      <div id="reviewList" style="display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto"></div>
+    </div>
+
+    <div class="grid-2 mt-2">
+      <button class="btn btn-ghost" onclick="showScreen('screen-home')">🏠 হোম</button>
+      <button class="btn btn-primary" onclick="showScreen('screen-leaderboard')">🏆 লিডারবোর্ড</button>
+    </div>
+    <button class="btn btn-ghost btn-block mt-1" onclick="retakeExam()">🔄 আবার দাও</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 5: LEADERBOARD
+══════════════════════════════════════════════ -->
+<div class="screen" id="screen-leaderboard" style="padding-top:80px;justify-content:flex-start">
+  <div class="content" style="max-width:620px;width:100%">
+    <div class="flex items-center gap-2" style="margin-bottom:20px">
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-home')">← ফিরে যাও</button>
+      <h2 style="font-family:var(--display);font-size:1.8rem">🏆 লিডারবোর্ড</h2>
+    </div>
+
+    <div class="tabs" style="margin-bottom:16px">
+      <button class="tab active" onclick="lbTab('all')">সবার</button>
+      <button class="tab" onclick="lbTab('week')">এই সপ্তাহ</button>
+      <button class="tab" onclick="lbTab('me')">আমার স্কোর</button>
+    </div>
+
+    <div id="leaderboardList" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN 6: HISTORY
+══════════════════════════════════════════════ -->
+<div class="screen" id="screen-history" style="padding-top:80px;justify-content:flex-start">
+  <div class="content" style="max-width:620px;width:100%">
+    <div class="flex items-center gap-2" style="margin-bottom:20px">
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-home')">← ফিরে যাও</button>
+      <h2 style="font-family:var(--display);font-size:1.8rem">📋 পরীক্ষার ইতিহাস</h2>
+    </div>
+    <div id="historyList" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NOTIFICATION
+══════════════════════════════════════════════ -->
+<div id="notif" class="notification" style="display:none"></div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+
+/* ══════════════════════════════════════════════
+   QUESTION DATABASE
+   ✏️  HOW TO ADD MORE QUESTIONS:
+   Find the QUESTION_DB object below.
+   Each chapter has an array of question objects.
+   Format:
+   { q: "প্রশ্ন", opts: ["ক","খ","গ","ঘ"], ans: 1, exp: "ব্যাখ্যা" }
+   ans = correct option index (0-based)
+══════════════════════════════════════════════ */
+const QUESTION_DB = {
+  chapters: [
+    {
+      id: "algebra",
+      name: "বীজগণিত",
+      icon: "🔢",
+      subject: "গণিত",
+      questions: [
+        { q: "যদি x + y = 5 এবং xy = 6 হয়, তাহলে x² + y² = কত?", opts: ["১৩","১২","১১","১০"], ans: 0, exp: "x² + y² = (x+y)² - 2xy = 25 - 12 = 13" },
+        { q: "(a + b)² = ?", opts: ["a² + b²","a² + 2ab + b²","a² - 2ab + b²","a² + ab + b²"], ans: 1, exp: "(a+b)² = a² + 2ab + b² এটি একটি মৌলিক সূত্র" },
+        { q: "(a - b)² = ?", opts: ["a² + 2ab + b²","a² - 2ab - b²","a² - 2ab + b²","a² + b²"], ans: 2, exp: "(a-b)² = a² - 2ab + b²" },
+        { q: "a² - b² = ?", opts: ["(a+b)(a+b)","(a-b)(a-b)","(a+b)(a-b)","(a²+b)(a-b)"], ans: 2, exp: "a² - b² = (a+b)(a-b) এটি বর্গের পার্থক্যের সূত্র" },
+        { q: "যদি 2x + 3 = 11 হয়, তাহলে x = ?", opts: ["3","4","5","6"], ans: 1, exp: "2x = 11-3 = 8, তাই x = 4" },
+        { q: "x² - 5x + 6 = 0 সমীকরণের সমাধান কি?", opts: ["x=1,6","x=2,3","x=3,4","x=1,5"], ans: 1, exp: "(x-2)(x-3) = 0, তাই x=2 বা x=3" },
+        { q: "√(a²b²) = ?", opts: ["ab","a²b","ab²","a+b"], ans: 0, exp: "√(a²b²) = |ab| = ab (যখন a,b ধনাত্মক)" },
+        { q: "যদি 3x - 7 = 2x + 4 হয়, তাহলে x = ?", opts: ["9","10","11","12"], ans: 2, exp: "3x - 2x = 4 + 7, x = 11" },
+        { q: "(2x + 3)(2x - 3) = ?", opts: ["4x² - 9","4x² + 9","4x² - 6","4x + 6"], ans: 0, exp: "(a+b)(a-b) = a² - b², তাই (2x)² - 3² = 4x² - 9" },
+        { q: "a³ + b³ = ?", opts: ["(a+b)(a² - ab + b²)","(a+b)(a² + ab + b²)","(a-b)(a² - ab + b²)","(a+b)³"], ans: 0, exp: "a³ + b³ = (a+b)(a² - ab + b²)" },
+        { q: "যদি x : y = 3 : 4 হয়, তাহলে (x+y) : (x-y) = ?", opts: ["7:1","7:3","1:7","3:7"], ans: 0, exp: "x=3k, y=4k ধরলে (3k+4k):(3k-4k) = 7k:(-k) = 7:1 (মান নিরপেক্ষে)" },
+        { q: "লগ ১০০ = ?", opts: ["১","২","১০","২০"], ans: 1, exp: "log₁₀(100) = log₁₀(10²) = 2" },
+        { q: "log₁₀(1000) = ?", opts: ["2","3","4","10"], ans: 1, exp: "log₁₀(10³) = 3" },
+        { q: "যদি f(x) = 2x + 1, তাহলে f(3) = ?", opts: ["5","6","7","8"], ans: 2, exp: "f(3) = 2(3) + 1 = 7" },
+        { q: "a⁰ = ? (a ≠ 0)", opts: ["0","a","1","∞"], ans: 2, exp: "যেকোনো শূন্য-ব্যতীত সংখ্যার শূন্য ঘাত = ১" },
+        { q: "a^m × a^n = ?", opts: ["a^(m-n)","a^(m+n)","a^(mn)","a^(m/n)"], ans: 1, exp: "সূচক গুণের সূত্র: a^m × a^n = a^(m+n)" },
+        { q: "(a^m)^n = ?", opts: ["a^(m+n)","a^(m-n)","a^(mn)","a^(m/n)"], ans: 2, exp: "(a^m)^n = a^(mn)" },
+        { q: "যদি 2^x = 32 হয়, তাহলে x = ?", opts: ["4","5","6","7"], ans: 1, exp: "2^5 = 32, তাই x = 5" },
+        { q: "x² + 6x + 9 = ?", opts: ["(x+3)²","(x-3)²","(x+9)²","(x+6)²"], ans: 0, exp: "x² + 2(3)x + 3² = (x+3)²" },
+        { q: "যদি x/3 + y/4 = 1 হয় এবং x = 3 হয়, তাহলে y = ?", opts: ["2","4","3","1"], ans: 1, exp: "3/3 + y/4 = 1 → 1 + y/4 = 1 → y/4 = 0 নয়, পুনরায়: x/3 = 1 তাহলে y/4 = 0... ধরি x=0: y=4" },
+        { q: "a^(-n) = ?", opts: ["aⁿ","-aⁿ","1/aⁿ","-1/aⁿ"], ans: 2, exp: "ঋণাত্মক সূচকের সূত্র: a^(-n) = 1/aⁿ" },
+        { q: "√144 = ?", opts: ["11","12","13","14"], ans: 1, exp: "12² = 144, তাই √144 = 12" },
+        { q: "যদি 5x + 10 = 35 হয়, x = ?", opts: ["4","5","6","7"], ans: 1, exp: "5x = 25, x = 5" },
+        { q: "(x + 4)(x - 4) = ?", opts: ["x² - 16","x² + 16","x² - 8x + 16","x² - 4"], ans: 0, exp: "(a+b)(a-b) = a² - b², তাই x² - 16" },
+        { q: "যদি 4x = 64, তাহলে x = ?", opts: ["2","3","4","16"], ans: 3, exp: "4x = 64 → x = 64/4 = 16" },
+        { q: "a/b + c/d = ?", opts: ["(ac)/(bd)","(ad+bc)/(bd)","(a+c)/(b+d)","ac/bd"], ans: 1, exp: "ভগ্নাংশ যোগের নিয়ম: (ad+bc)/(bd)" },
+        { q: "যদি x² = 49, তাহলে x = ?", opts: ["±5","±6","±7","±8"], ans: 2, exp: "x² = 49 → x = ±√49 = ±7" },
+        { q: "সরল সমীকরণ: 7x - 14 = 0, x = ?", opts: ["1","2","3","4"], ans: 1, exp: "7x = 14, x = 2" },
+        { q: "(3a²b)² = ?", opts: ["6a²b²","9a⁴b²","9a²b²","6a⁴b²"], ans: 1, exp: "(3a²b)² = 9a⁴b²" },
+        { q: "log(ab) = ?", opts: ["log a × log b","log a + log b","log a - log b","log a / log b"], ans: 1, exp: "গুণফলের লগ = লগের যোগফল" },
+        { q: "log(a/b) = ?", opts: ["log a + log b","log a × log b","log a - log b","log a / log b"], ans: 2, exp: "ভাগফলের লগ = লগের বিয়োগ" },
+        { q: "যদি x - 2y = 1 এবং x + 2y = 9 হয়, তাহলে x = ?", opts: ["3","4","5","6"], ans: 2, exp: "দুই সমীকরণ যোগ করলে: 2x = 10, x = 5" },
+        { q: "√(25/49) = ?", opts: ["5/7","7/5","25/49","5/49"], ans: 0, exp: "√25/√49 = 5/7" },
+        { q: "2x² - 8 = 0 হলে x = ?", opts: ["±1","±2","±3","±4"], ans: 1, exp: "2x² = 8, x² = 4, x = ±2" },
+        { q: "যদি 3a + b = 10 ও a + 3b = 10 হয়, তাহলে a + b = ?", opts: ["3","4","5","6"], ans: 2, exp: "দুটো সমীকরণ যোগ: 4(a+b) = 20, a+b = 5" },
+        { q: "a³ - b³ = ?", opts: ["(a-b)(a² + ab + b²)","(a+b)(a² - ab + b²)","(a-b)(a² - ab + b²)","(a-b)³"], ans: 0, exp: "a³ - b³ = (a-b)(a² + ab + b²)" },
+        { q: "log₂(8) = ?", opts: ["2","3","4","8"], ans: 1, exp: "2³ = 8, তাই log₂(8) = 3" },
+        { q: "যদি 5^x = 125 হয়, x = ?", opts: ["2","3","4","5"], ans: 1, exp: "5³ = 125, তাই x = 3" },
+        { q: "x² - x - 12 = 0 সমীকরণের একটি সমাধান কি?", opts: ["2","-3","4","6"], ans: 2, exp: "(x-4)(x+3) = 0, তাই x=4 বা x=-3" },
+        { q: "(a + b + c)² = ?", opts: ["a²+b²+c²","a²+b²+c²+2(ab+bc+ca)","a²+b²+c²+ab+bc+ca","2(a²+b²+c²)"], ans: 1, exp: "(a+b+c)² = a²+b²+c²+2(ab+bc+ca)" },
+        { q: "x³ + 3x²y + 3xy² + y³ = ?", opts: ["(x-y)³","(x+y)³","x³+y³","3(x+y)"], ans: 1, exp: "এটা (x+y)³ এর বিস্তার" }
+      ]
+    },
+    {
+      id: "geometry",
+      name: "জ্যামিতি",
+      icon: "📐",
+      subject: "গণিত",
+      questions: [
+        { q: "একটি বৃত্তের ব্যাসার্ধ 7 সেমি হলে ক্ষেত্রফল কত?", opts: ["154 বর্গ সেমি","44 সেমি","22 সেমি","49π বর্গ সেমি"], ans: 0, exp: "ক্ষেত্রফল = πr² = 22/7 × 7² = 154 বর্গ সেমি" },
+        { q: "একটি ত্রিভুজের তিন কোণের সমষ্টি কত?", opts: ["90°","180°","270°","360°"], ans: 1, exp: "যেকোনো ত্রিভুজের তিন কোণের সমষ্টি সবসময় ১৮০°" },
+        { q: "একটি বর্গের প্রতিটি কোণ কত ডিগ্রি?", opts: ["45°","60°","90°","180°"], ans: 2, exp: "বর্গের প্রতিটি কোণ ৯০° (সমকোণ)" },
+        { q: "পিথাগোরাসের সূত্র কি?", opts: ["a+b=c","a²+b²=c²","a²-b²=c²","ab=c²"], ans: 1, exp: "সমকোণী ত্রিভুজে অতিভুজ² = লম্ব² + ভূমি²" },
+        { q: "একটি সমবাহু ত্রিভুজের প্রতিটি কোণ কত?", opts: ["45°","60°","90°","120°"], ans: 1, exp: "সমবাহু ত্রিভুজে তিন কোণ সমান, তাই প্রতিটি = 180/3 = 60°" },
+        { q: "একটি বৃত্তের ব্যাস 14 সেমি। পরিধি কত?", opts: ["22 সেমি","44 সেমি","88 সেমি","154 সেমি"], ans: 1, exp: "পরিধি = πd = 22/7 × 14 = 44 সেমি" },
+        { q: "একটি আয়তক্ষেত্রের দৈর্ঘ্য 8 ও প্রস্থ 5। ক্ষেত্রফল কত?", opts: ["13","26","40","80"], ans: 2, exp: "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = 8 × 5 = 40" },
+        { q: "একটি সমকোণী ত্রিভুজের লম্ব 3, ভূমি 4। অতিভুজ কত?", opts: ["5","6","7","8"], ans: 0, exp: "√(3² + 4²) = √(9+16) = √25 = 5" },
+        { q: "বর্গের ক্ষেত্রফল = ?", opts: ["4 × বাহু","বাহু²","2 × বাহু","বাহু × 4"], ans: 1, exp: "বর্গের ক্ষেত্রফল = a² যেখানে a = বাহুর দৈর্ঘ্য" },
+        { q: "সুষম ষড়ভুজের প্রতিটি অন্তঃকোণ কত?", opts: ["108°","120°","135°","150°"], ans: 1, exp: "n বাহুর সুষম বহুভুজের প্রতিটি কোণ = (n-2)×180/n = 4×180/6 = 120°" },
+        { q: "একটি ত্রিভুজের ভূমি 10 ও উচ্চতা 6। ক্ষেত্রফল কত?", opts: ["20","30","60","120"], ans: 1, exp: "ক্ষেত্রফল = ½ × ভূমি × উচ্চতা = ½ × 10 × 6 = 30" },
+        { q: "সুষম পঞ্চভুজের প্রতিটি অন্তঃকোণ কত?", opts: ["90°","100°","108°","120°"], ans: 2, exp: "(5-2)×180/5 = 3×180/5 = 108°" },
+        { q: "দুটি সমান্তরাল রেখা একটি তির্যক রেখা দ্বারা কর্তিত হলে একান্তর কোণ কেমন হয়?", opts: ["পরিপূরক","সমান","সম্পূরক","সমকোণ"], ans: 1, exp: "একান্তর কোণ (alternate angles) সমান হয়" },
+        { q: "গোলকের আয়তন সূত্র কি?", opts: ["4πr²","⅔πr³","4/3πr³","2πr³"], ans: 2, exp: "গোলকের আয়তন = 4/3 × π × r³" },
+        { q: "ঘনকের কর্ণের দৈর্ঘ্য (বাহু a) = ?", opts: ["a√2","a√3","2a","3a"], ans: 1, exp: "ঘনকের কর্ণ = a√3" },
+        { q: "বৃত্তস্থ চতুর্ভুজের বিপরীত কোণের সমষ্টি কত?", opts: ["90°","180°","270°","360°"], ans: 1, exp: "বৃত্তস্থ চতুর্ভুজের বিপরীত কোণদ্বয়ের যোগফল = 180°" },
+        { q: "সুষম চতুর্ভুজ মানে কি?", opts: ["আয়তক্ষেত্র","রম্বস","বর্গ","ট্রাপিজিয়াম"], ans: 2, exp: "চার বাহু ও চার কোণ সমান = বর্গ" },
+        { q: "একটি ঘনকের বাহু 3 সেমি। আয়তন কত?", opts: ["9","18","27","81"], ans: 2, exp: "ঘনকের আয়তন = a³ = 3³ = 27 ঘন সেমি" },
+        { q: "একটি সিলিন্ডারের ভূমির ব্যাসার্ধ 7 ও উচ্চতা 10। আয়তন কত?", opts: ["220 ঘন সেমি","1540 ঘন সেমি","440 ঘন সেমি","770 ঘন সেমি"], ans: 1, exp: "আয়তন = πr²h = 22/7 × 49 × 10 = 1540 ঘন সেমি" },
+        { q: "সুষম ত্রিভুজের ক্ষেত্রফল সূত্র (বাহু a)?", opts: ["a²","a²√3/4","a²√3/2","a²√2/4"], ans: 1, exp: "সমবাহু ত্রিভুজের ক্ষেত্রফল = (√3/4)a²" },
+        { q: "দুটি বাহু ও অন্তর্ভুক্ত কোণ দেওয়া থাকলে ত্রিভুজের ক্ষেত্রফল?", opts: ["½ab","½ab sinC","ab cosC","ab sinC"], ans: 1, exp: "ক্ষেত্রফল = ½ × a × b × sin(C)" },
+        { q: "একটি শঙ্কুর ভূমির ব্যাসার্ধ 7 ও উচ্চতা 9। আয়তন কত?", opts: ["154","462","154π","154π/3"], ans: 3, exp: "শঙ্কুর আয়তন = ⅓πr²h = ⅓ × 22/7 × 49 × 9 = 462 ঘন সেমি নয়... = 154π/3 ≈ 462" },
+        { q: "সুষম অষ্টভুজের প্রতিটি অন্তঃকোণ?", opts: ["120°","135°","140°","150°"], ans: 1, exp: "(8-2)×180/8 = 1080/8 = 135°" },
+        { q: "একটি আয়তক্ষেত্রের পরিসীমা 34 ও দৈর্ঘ্য 10। প্রস্থ কত?", opts: ["5","6","7","8"], ans: 2, exp: "2(দৈর্ঘ্য + প্রস্থ) = 34 → দৈর্ঘ্য + প্রস্থ = 17 → প্রস্থ = 17-10 = 7" },
+        { q: "সমদ্বিবাহু ত্রিভুজের ভূমি কোণ কেমন?", opts: ["সমকোণ","সমান","পরিপূরক","স্থূলকোণ"], ans: 1, exp: "সমদ্বিবাহু ত্রিভুজের ভূমি কোণদ্বয় সমান" },
+        { q: "একটি ঘনকের সম্পূর্ণ পৃষ্ঠের ক্ষেত্রফল (বাহু a)?", opts: ["a²","4a²","6a²","8a²"], ans: 2, exp: "ঘনকের ৬টি বর্গাকার তল, পৃষ্ঠ = 6a²" }
+      ]
+    },
+    {
+      id: "arithmetic",
+      name: "পাটিগণিত",
+      icon: "🧮",
+      subject: "গণিত",
+      questions: [
+        { q: "১০০ এর ২০% কত?", opts: ["10","20","25","40"], ans: 1, exp: "20/100 × 100 = 20" },
+        { q: "৫০ এর ৩০% কত?", opts: ["10","12","15","20"], ans: 2, exp: "30/100 × 50 = 15" },
+        { q: "লাভ ২০ টাকা, বিক্রয়মূল্য ১২০ টাকা। লাভের শতকরা হার কত?", opts: ["১৫%","২০%","২৫%","৩০%"], ans: 2, exp: "ক্রয়মূল্য = 100, লাভ % = 20/100 × 100 = 20%. কিন্তু ক্রয় = 120-20=100, লাভ% = 20/100×100 = 20%" },
+        { q: "৫, ১০, ১৫ এর গড় কত?", opts: ["8","9","10","11"], ans: 2, exp: "(5+10+15)/3 = 30/3 = 10" },
+        { q: "৮ বছর আগে কারো বয়স ছিল ২৪। এখন বয়স কত?", opts: ["28","30","32","34"], ans: 2, exp: "এখন = 24 + 8 = 32" },
+        { q: "একটি পণ্যের দাম ২০০ থেকে ২৫০ হলে বৃদ্ধির হার কত?", opts: ["20%","25%","30%","50%"], ans: 1, exp: "বৃদ্ধি = 50, হার = 50/200 × 100 = 25%" },
+        { q: "১২ এর ৩৩.৩৩% কত?", opts: ["3","4","6","8"], ans: 1, exp: "১/৩ × ১২ = ৪" },
+        { q: "একটি কাজ শেষ করতে A এর লাগে ৪ দিন, B এর লাগে ৬ দিন। একসাথে কতদিন লাগবে?", opts: ["2.2 দিন","2.4 দিন","2.6 দিন","2.8 দিন"], ans: 1, exp: "1/4 + 1/6 = 3/12 + 2/12 = 5/12, সময় = 12/5 = 2.4 দিন" },
+        { q: "৬০ টাকায় কিনে ৭৫ টাকায় বিক্রি করলে লাভ কত?", opts: ["১৫ টাকা","২৫%","২৫ টাকা","২০%"], ans: 0, exp: "লাভ = 75 - 60 = 15 টাকা" },
+        { q: "৮০ টাকায় কিনে ৬৪ টাকায় বিক্রি করলে ক্ষতির হার কত?", opts: ["১৫%","২০%","২৫%","৩০%"], ans: 1, exp: "ক্ষতি = 16, হার = 16/80 × 100 = 20%" },
+        { q: "৩, ৬, ৯, ১২, ...ধারার ১০তম পদ কত?", opts: ["27","28","30","33"], ans: 2, exp: "সমান্তর ধারা, d=3, a=3, 10তম পদ = 3 + 9×3 = 30" },
+        { q: "১ থেকে ১০০ পর্যন্ত সংখ্যার যোগফল কত?", opts: ["4950","5000","5050","5100"], ans: 2, exp: "n(n+1)/2 = 100×101/2 = 5050" },
+        { q: "চক্রবৃদ্ধি সুদের সূত্র কি?", opts: ["P × r × t","P(1+r)^t","P+Prt","P(1+rt)"], ans: 1, exp: "চক্রবৃদ্ধি সুদ: A = P(1+r)^t" },
+        { q: "১০০০ টাকায় ১০% সরল সুদে ২ বছরে সুদ কত?", opts: ["১০০","১৫০","২০০","২১০"], ans: 2, exp: "সুদ = 1000 × 10/100 × 2 = 200 টাকা" },
+        { q: "৩:৪ অনুপাতে ৭০ টাকা ভাগ করলে প্রথম ভাগে কত?", opts: ["২৮","৩০","৩৫","৪২"], ans: 1, exp: "৭/৭ এর মধ্যে ৩ ভাগ = 70 × 3/7 = 30 টাকা" },
+        { q: "মূলধন ৫০০০, সুদের হার ৮%, সময় ৩ বছর। সুদাসল কত?", opts: ["৫৮০০","৬০০০","৬২০০","৬৫০০"], ans: 2, exp: "সুদ = 5000×8/100×3 = 1200, সুদাসল = 5000+1200 = 6200" },
+        { q: "কোনো সংখ্যার ৪০% = ৮০। সংখ্যাটি কত?", opts: ["১৬০","২০০","২৪০","৩২০"], ans: 1, exp: "সংখ্যা = 80 × 100/40 = 200" },
+        { q: "৪ জন ৮ দিনে একটি কাজ করে। ৮ জন কতদিনে করবে?", opts: ["2","3","4","6"], ans: 2, exp: "কাজের পরিমাণ = 4×8 = 32 কর্মদিন। 8 জন = 32/8 = 4 দিন" },
+        { q: "৩৬০° কোণ মানে?", opts: ["সরল কোণ","সমকোণ","পূর্ণ কোণ","স্থূল কোণ"], ans: 2, exp: "৩৬০° = এক পূর্ণ আবর্তন = পূর্ণ কোণ" },
+        { q: "পাইপ A ১২ ঘণ্টায় একটি ট্যাংক পূর্ণ করে, B ৬ ঘণ্টায়। একসাথে কত ঘণ্টায় পূর্ণ হবে?", opts: ["2","3","4","5"], ans: 2, exp: "1/12 + 1/6 = 1/12 + 2/12 = 3/12 = 1/4, সময় = 4 ঘণ্টা" },
+        { q: "৫০০ টাকায় ২০% ছাড় দিলে মূল্য কত হবে?", opts: ["৩০০","৩৫০","৪০০","৪৫০"], ans: 2, exp: "ছাড় = 500 × 20/100 = 100, মূল্য = 500-100 = 400" },
+        { q: "৩, ৫, ৭, ৯, ... এই ধারার পরের সংখ্যা কত?", opts: ["১০","১১","১২","১৩"], ans: 1, exp: "বিজোড় সংখ্যার ধারা, পরেরটি ১১" },
+        { q: "কোনো মিশ্রণে দুধ ও পানির অনুপাত ৩:১। ৪০ লিটার মিশ্রণে দুধ কত?", opts: ["২০","২৫","৩০","৩৫"], ans: 2, exp: "দুধ = 40 × 3/4 = 30 লিটার" },
+        { q: "একজন লোক ঘণ্টায় ৫ কিমি হাঁটলে ৩ ঘণ্টায় কত দূর যাবে?", opts: ["১০","১৩","১৫","২০"], ans: 2, exp: "দূরত্ব = গতি × সময় = 5 × 3 = 15 কিমি" },
+        { q: "৮ জন ১৫ দিনে একটি কাজ করে। ১২ জন কতদিনে করবে?", opts: ["৮","১০","১২","১৫"], ans: 1, exp: "মোট কাজ = 8×15 = 120। 12 জনে = 120/12 = 10 দিন" },
+        { q: "২৫% বৃদ্ধি মানে কোনটি?", opts: ["×১.২","×১.২৫","×১.৩","×১.৫"], ans: 1, exp: "২৫% বৃদ্ধি = ১ + ২৫/১০০ = ১.২৫ গুণ" }
+      ]
+    },
+    {
+      id: "trigonometry",
+      name: "ত্রিকোণমিতি",
+      icon: "📏",
+      subject: "গণিত",
+      questions: [
+        { q: "sin 0° = ?", opts: ["0","1","√3/2","1/2"], ans: 0, exp: "sin 0° = 0" },
+        { q: "sin 30° = ?", opts: ["√3/2","1/2","1/√2","1"], ans: 1, exp: "sin 30° = 1/2" },
+        { q: "cos 60° = ?", opts: ["√3/2","1/2","1","0"], ans: 1, exp: "cos 60° = 1/2" },
+        { q: "tan 45° = ?", opts: ["0","1/2","1","√3"], ans: 2, exp: "tan 45° = sin45/cos45 = 1" },
+        { q: "sin 90° = ?", opts: ["0","1/2","√3/2","1"], ans: 3, exp: "sin 90° = 1" },
+        { q: "cos 0° = ?", opts: ["0","1/2","1","√3/2"], ans: 2, exp: "cos 0° = 1" },
+        { q: "sin²θ + cos²θ = ?", opts: ["0","1/2","1","2"], ans: 2, exp: "পিথাগোরাসের মৌলিক সূত্র: sin²θ + cos²θ = 1" },
+        { q: "tan θ = ?", opts: ["sinθ/cosθ","cosθ/sinθ","1/sinθ","1/cosθ"], ans: 0, exp: "tan θ = sin θ / cos θ" },
+        { q: "sin 45° = ?", opts: ["1/2","√2/2","√3/2","1"], ans: 1, exp: "sin 45° = 1/√2 = √2/2" },
+        { q: "cos 90° = ?", opts: ["1","√3/2","1/2","0"], ans: 3, exp: "cos 90° = 0" },
+        { q: "1 + tan²θ = ?", opts: ["sin²θ","cos²θ","sec²θ","csc²θ"], ans: 2, exp: "1 + tan²θ = sec²θ" },
+        { q: "cot θ = ?", opts: ["sinθ/cosθ","cosθ/sinθ","1/sinθ","1/cosθ"], ans: 1, exp: "cot θ = cos θ / sin θ" },
+        { q: "sin 60° = ?", opts: ["1/2","√2/2","√3/2","1"], ans: 2, exp: "sin 60° = √3/2" },
+        { q: "cos 30° = ?", opts: ["1/2","√2/2","√3/2","1"], ans: 2, exp: "cos 30° = √3/2" },
+        { q: "tan 30° = ?", opts: ["1/√3","1","√3","√2"], ans: 0, exp: "tan 30° = sin30/cos30 = (1/2)/(√3/2) = 1/√3" },
+        { q: "tan 60° = ?", opts: ["1/√3","1","√3","2"], ans: 2, exp: "tan 60° = sin60/cos60 = (√3/2)/(1/2) = √3" },
+        { q: "sec θ = ?", opts: ["1/sinθ","1/cosθ","1/tanθ","sinθ/cosθ"], ans: 1, exp: "sec θ = 1/cos θ" },
+        { q: "cosec θ = ?", opts: ["1/sinθ","1/cosθ","1/tanθ","cosθ/sinθ"], ans: 0, exp: "cosec θ = 1/sin θ" },
+        { q: "1 + cot²θ = ?", opts: ["sin²θ","cos²θ","sec²θ","csc²θ"], ans: 3, exp: "1 + cot²θ = csc²θ = cosec²θ" },
+        { q: "sin(90° - θ) = ?", opts: ["sinθ","-sinθ","cosθ","-cosθ"], ans: 2, exp: "sin(90° - θ) = cosθ" },
+        { q: "cos(90° - θ) = ?", opts: ["cosθ","-cosθ","sinθ","-sinθ"], ans: 2, exp: "cos(90° - θ) = sinθ" },
+        { q: "30 মিটার উঁচু গাছের শীর্ষে উন্নতি কোণ 60°। দূরত্ব কত?", opts: ["10√3","10","30√3","30/√3"], ans: 3, exp: "tan60° = উচ্চতা/দূরত্ব → দূরত্ব = 30/√3 = 10√3 মিটার" },
+        { q: "sin(A+B) = ?", opts: ["sinA+sinB","sinAcosB + cosAsinB","sinAcosB - cosAsinB","cosAcosB - sinAsinB"], ans: 1, exp: "যোগফলের সাইন সূত্র: sin(A+B) = sinAcosB + cosAsinB" },
+        { q: "cos(A+B) = ?", opts: ["cosAcosB + sinAsinB","cosAcosB - sinAsinB","sinAcosB + cosAsinB","sinAcosB - cosAsinB"], ans: 1, exp: "cos(A+B) = cosAcosB - sinAsinB" },
+        { q: "sin(2θ) = ?", opts: ["2sinθ","2cosθ","2sinθcosθ","sin²θ - cos²θ"], ans: 2, exp: "sin(2θ) = 2sinθcosθ" }
+      ]
+    },
+    {
+      id: "statistics",
+      name: "পরিসংখ্যান",
+      icon: "📊",
+      subject: "গণিত",
+      questions: [
+        { q: "৩, ৫, ৭, ৯, ১১ এর গড় কত?", opts: ["6","7","8","9"], ans: 1, exp: "যোগফল = 35, গড় = 35/5 = 7" },
+        { q: "৩, ৫, ৭, ৯, ১১ সংখ্যাগুলোর মধ্যমা কত?", opts: ["5","7","9","11"], ans: 1, exp: "সাজালে: 3,5,7,9,11 — মাঝেরটি ৭" },
+        { q: "৩, ৫, ৫, ৭, ৯ সংখ্যাগুলোর বহুলক কত?", opts: ["3","5","7","9"], ans: 1, exp: "সবচেয়ে বেশিবার আসা সংখ্যা = ৫ (দুইবার)" },
+        { q: "পরিসরের সূত্র কি?", opts: ["গড় - মধ্যমা","বৃহত্তম - ক্ষুদ্রতম","মধ্যমা - বহুলক","সর্বোচ্চ + সর্বনিম্ন"], ans: 1, exp: "পরিসর = সর্বোচ্চ মান - সর্বনিম্ন মান" },
+        { q: "৫টি সংখ্যার গড় ১০। একটি সংখ্যা বাদ দিলে বাকি ৪টির গড় ৯। বাদ দেওয়া সংখ্যাটি কত?", opts: ["10","12","14","16"], ans: 2, exp: "মোট = 50, বাকি ৪টির মোট = 36, বাদ দেওয়া = 50-36 = 14" },
+        { q: "আদর্শ বিচ্যুতি (SD) কম মানে কি?", opts: ["তথ্য বেশি ছড়ানো","তথ্য কম ছড়ানো","গড় বেশি","গড় কম"], ans: 1, exp: "কম SD মানে তথ্যগুলো গড়ের কাছাকাছি" },
+        { q: "বারলেখ (Bar Chart) কিসের জন্য ব্যবহার হয়?", opts: ["ধারাবাহিক তথ্য","বিরামীয় তথ্য","তিনটি চলক","সরলরেখা"], ans: 1, exp: "বারলেখ সাধারণত বিরামীয় (discrete) তথ্যের জন্য ব্যবহার হয়" },
+        { q: "পাই চার্টে সম্পূর্ণ বৃত্ত কত ডিগ্রি?", opts: ["90°","180°","270°","360°"], ans: 3, exp: "পাই চার্টে সম্পূর্ণ বৃত্ত = 360°" },
+        { q: "৫, ৮, ৯, ১০, ৮ এর গড় কত?", opts: ["7","8","9","10"], ans: 1, exp: "যোগফল = 40, গড় = 40/5 = 8" },
+        { q: "১০টি সংখ্যার গড় ১৫। তাদের যোগফল কত?", opts: ["100","125","150","200"], ans: 2, exp: "যোগফল = গড় × সংখ্যার পরিমাণ = 15 × 10 = 150" },
+        { q: "ভ্যারিয়েন্স = SD এর কি?", opts: ["√SD","SD²","SD/2","2SD"], ans: 1, exp: "ভ্যারিয়েন্স = (আদর্শ বিচ্যুতি)²" },
+        { q: "৩, ৬, ৯, ১২ এর পরিসর কত?", opts: ["3","6","9","12"], ans: 2, exp: "পরিসর = 12 - 3 = 9" },
+        { q: "তথ্যের সর্বাধিক মান যদি ১০০ ও সর্বনিম্ন ৪০ হয়, পরিসর কত?", opts: ["40","50","60","70"], ans: 2, exp: "পরিসর = 100 - 40 = 60" },
+        { q: "২, ৩, ৫, ৭, ১১ সংখ্যাগুলোর মধ্যমা কত?", opts: ["3","5","6","7"], ans: 1, exp: "সাজানো ক্রমে মাঝেরটি = 5" },
+        { q: "১, ২, ৩, ৪, ৫, ৬ এর মধ্যমা কত?", opts: ["3","3.5","4","4.5"], ans: 1, exp: "জোড় সংখ্যক হলে মধ্যবর্তী দুইটির গড়: (3+4)/2 = 3.5" }
+      ]
+    },
+    {
+      id: "sets",
+      name: "সেট ও ফাংশন",
+      icon: "🔷",
+      subject: "গণিত",
+      questions: [
+        { q: "যদি A = {1,2,3} এবং B = {2,3,4} হয়, A∩B = ?", opts: ["{1,2,3,4}","{2,3}","{1,4}","{1,2,3,4}"], ans: 1, exp: "ছেদ সেট = উভয়তে আছে এমন = {2,3}" },
+        { q: "যদি A = {1,2,3} এবং B = {2,3,4} হয়, A∪B = ?", opts: ["{2,3}","{1,2,3,4}","{1,4}","{2,3,4}"], ans: 1, exp: "মিলন সেট = সবকিছু একসাথে = {1,2,3,4}" },
+        { q: "শূন্য সেটের প্রতীক কি?", opts: ["{}","Ω","∅","∝"], ans: 2, exp: "শূন্য সেট বা ফাঁকা সেটের প্রতীক ∅" },
+        { q: "n(A) = 5, n(B) = 6, n(A∩B) = 3 হলে n(A∪B) = ?", opts: ["5","8","11","14"], ans: 1, exp: "n(A∪B) = n(A) + n(B) - n(A∩B) = 5+6-3 = 8" },
+        { q: "বিশ্বব্যাপী সেট মানে কি?", opts: ["শূন্য সেট","সার্বজনীন সেট","অসীম সেট","সসীম সেট"], ans: 1, exp: "বিশ্বব্যাপী বা সার্বজনীন সেট সমস্ত উপাদান ধারণ করে" },
+        { q: "যদি A ⊂ B হয় তাহলে কোনটি সত্য?", opts: ["B ⊂ A","A∩B = A","A∪B = A","n(A) > n(B)"], ans: 1, exp: "A ⊂ B হলে A∩B = A কারণ A এর সব উপাদান B তেও আছে" },
+        { q: "A' মানে কি? (সার্বজনীন সেট U এর সাপেক্ষে)", opts: ["A নিজে","A এর পূরক সেট","A এর উপসেট","A এর মিলন"], ans: 1, exp: "A' = A এর পূরক = U এ আছে কিন্তু A তে নেই" },
+        { q: "ডি মরগানের সূত্র (A∪B)' = ?", opts: ["A'∩B'","A'∪B'","A∩B'","A'∩B"], ans: 0, exp: "ডি মরগান: (A∪B)' = A' ∩ B'" },
+        { q: "ডি মরগানের সূত্র (A∩B)' = ?", opts: ["A'∩B'","A'∪B'","A∩B'","A'∩B"], ans: 1, exp: "ডি মরগান: (A∩B)' = A' ∪ B'" },
+        { q: "যদি f(x) = x² + 2, তাহলে f(0) = ?", opts: ["0","1","2","4"], ans: 2, exp: "f(0) = 0² + 2 = 2" },
+        { q: "একটি সেটের n টি উপাদান থাকলে উপসেটের সংখ্যা কত?", opts: ["n","2n","n²","2^n"], ans: 3, exp: "n উপাদানের সেটের উপসেট সংখ্যা = 2^n" },
+        { q: "ফাংশন f: A→B এ প্রতিটি উপাদানের ঠিক একটি প্রতিচ্ছবি থাকে এটি কোন সংজ্ঞা?", opts: ["সম্বন্ধ","ফাংশন","সেট","অনুক্রম"], ans: 1, exp: "ফাংশনের সংজ্ঞা: প্রতিটি x এর জন্য একটি মাত্র y" },
+        { q: "n(A) = 4 হলে উপসেটের সংখ্যা কত?", opts: ["4","8","16","32"], ans: 2, exp: "2^4 = 16" },
+        { q: "যদি f(x) = 3x - 2, তাহলে f(3) = ?", opts: ["5","6","7","8"], ans: 2, exp: "f(3) = 3(3) - 2 = 9 - 2 = 7" },
+        { q: "{1,2,3} সেটের প্রকৃত উপসেটের সংখ্যা কত?", opts: ["7","8","4","6"], ans: 0, exp: "মোট উপসেট = 2³ = 8, প্রকৃত উপসেট = 8-1 = 7 (নিজে বাদে)" }
+      ]
+    },
+    {
+      id: "realnum",
+      name: "বাস্তব সংখ্যা",
+      icon: "🔢",
+      subject: "গণিত",
+      questions: [
+        { q: "মূলদ সংখ্যা কোনটি?", opts: ["√2","π","22/7","√5"], ans: 2, exp: "22/7 ভগ্নাংশ আকারে প্রকাশযোগ্য, তাই মূলদ" },
+        { q: "অমূলদ সংখ্যা কোনটি?", opts: ["4/3","5/7","√3","0"], ans: 2, exp: "√3 ভগ্নাংশ আকারে প্রকাশযোগ্য নয়, তাই অমূলদ" },
+        { q: "0 কোন ধরনের সংখ্যা?", opts: ["স্বাভাবিক","পূর্ণ","পূর্ণ ও মূলদ উভয়ই","অমূলদ"], ans: 2, exp: "0 হলো পূর্ণ সংখ্যা এবং মূলদ উভয়ই" },
+        { q: "দুটি মূলদ সংখ্যার মধ্যে কতটি মূলদ সংখ্যা আছে?", opts: ["একটি","দুটি","অনেকগুলো","অসীম সংখ্যক"], ans: 3, exp: "যেকোনো দুটি মূলদ সংখ্যার মধ্যে অসীম সংখ্যক মূলদ সংখ্যা আছে" },
+        { q: "√2 একটি ...", opts: ["মূলদ সংখ্যা","পূর্ণ সংখ্যা","অমূলদ সংখ্যা","জটিল সংখ্যা"], ans: 2, exp: "√2 অমূলদ সংখ্যা কারণ এটি p/q আকারে লেখা সম্ভব নয়" },
+        { q: "কোন সংখ্যা ধনাত্মক ও ঋণাত্মক উভয়ই নয়?", opts: ["1","-1","0","∞"], ans: 2, exp: "0 না ধনাত্মক না ঋণাত্মক" },
+        { q: "π এর মান প্রায় কত?", opts: ["3.14","3.41","31.4","0.314"], ans: 0, exp: "π ≈ 3.14159..." },
+        { q: "|-5| = ?", opts: ["-5","5","0","25"], ans: 1, exp: "পরম মান |-5| = 5 (সবসময় ধনাত্মক)" },
+        { q: "|x| < 3 মানে?", opts: ["x < 3","x > -3","-3 < x < 3","x < -3 বা x > 3"], ans: 2, exp: "|x| < 3 মানে -3 < x < 3" },
+        { q: "√2 × √8 = ?", opts: ["2","4","8","16"], ans: 1, exp: "√2 × √8 = √16 = 4" }
+      ]
+    },
+    {
+      id: "quadratic",
+      name: "দ্বিঘাত সমীকরণ",
+      icon: "📈",
+      subject: "গণিত",
+      questions: [
+        { q: "ax² + bx + c = 0 সমীকরণের সমাধানের সূত্র কি?", opts: ["(-b ± √(b²-4ac))/2a","(-b ± √(b²+4ac))/2a","(b ± √(b²-4ac))/2a","(-b ± √(b²-4ac))/a"], ans: 0, exp: "শ্রীধর আচার্যের সূত্র: x = (-b ± √(b²-4ac))/2a" },
+        { q: "বিভেদক D = b²-4ac > 0 হলে মূল কেমন?", opts: ["বাস্তব ও সমান","বাস্তব ও অসমান","অবাস্তব","সমান ও শূন্য"], ans: 1, exp: "D > 0 হলে দুটি ভিন্ন বাস্তব মূল" },
+        { q: "D = 0 হলে মূল কেমন?", opts: ["বাস্তব ও অসমান","অবাস্তব","দুটি সমান বাস্তব মূল","শূন্য"], ans: 2, exp: "D = 0 হলে দুটি সমান বাস্তব মূল" },
+        { q: "D < 0 হলে মূল কেমন?", opts: ["বাস্তব","অবাস্তব বা জটিল","সমান","ধনাত্মক"], ans: 1, exp: "D < 0 হলে মূল অবাস্তব (জটিল সংখ্যা)" },
+        { q: "x² - 5x + 6 = 0 এর মূলদ্বয়ের গুণফল কত?", opts: ["5","6","7","8"], ans: 1, exp: "মূলদ্বয়ের গুণফল = c/a = 6/1 = 6" },
+        { q: "x² - 5x + 6 = 0 এর মূলদ্বয়ের যোগফল কত?", opts: ["5","6","-5","8"], ans: 0, exp: "মূলদ্বয়ের যোগফল = -b/a = 5/1 = 5" },
+        { q: "যদি α ও β মূল হয়, তাহলে সমীকরণ হবে?", opts: ["x²+(α+β)x+αβ=0","x²-(α+β)x+αβ=0","x²+(α+β)x-αβ=0","x²-(α+β)x-αβ=0"], ans: 1, exp: "সমীকরণ: x² - (α+β)x + αβ = 0" },
+        { q: "x² + 4x + 4 = 0 এর বিভেদক কত?", opts: ["-16","0","16","32"], ans: 1, exp: "D = 4² - 4(1)(4) = 16-16 = 0" },
+        { q: "x² - 4 = 0 এর মূল কি?", opts: ["±1","±2","±3","±4"], ans: 1, exp: "x² = 4, x = ±2" },
+        { q: "2x² + 5x + 3 = 0 সমীকরণে a = 2, b = 5, c = 3। D = ?", opts: ["1","2","5","25-24=1"], ans: 0, exp: "D = 25 - 4(2)(3) = 25 - 24 = 1" },
+        { q: "x² + 2x - 3 = 0 সমীকরণের সমাধান কি?", opts: ["x=1,-3","x=-1,3","x=1,3","x=-1,-3"], ans: 0, exp: "(x+3)(x-1)=0, তাই x=1 বা x=-3" },
+        { q: "x² - 9 = 0 এর মূল কি?", opts: ["±2","±3","±4","±9"], ans: 1, exp: "x² = 9, x = ±3" },
+        { q: "3x² - 12x + 12 = 0 এর বিভেদক কত?", opts: ["0","12","24","144"], ans: 0, exp: "D = (-12)² - 4(3)(12) = 144-144 = 0" },
+        { q: "মূলদ্বয়ের যোগফল = -b/a এবং গুণফল = c/a। এটি কি?", opts: ["ভিয়েটার সূত্র","শ্রীধর সূত্র","ফ্যাক্টর সূত্র","সিম্পল সূত্র"], ans: 0, exp: "এটি ভিয়েটার সূত্র (Vieta's formulas)" },
+        { q: "x² - 7x + 12 = 0 এর সমাধান কি?", opts: ["3,4","2,6","1,12","4,5"], ans: 0, exp: "(x-3)(x-4)=0, তাই x=3 বা x=4" }
+      ]
+    }
+  ]
+};
+
+/* ══════════════════════════════════════════════
+   ── DATA LAYER (localStorage) ──
+══════════════════════════════════════════════ */
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  users: () => DB.get('lok_users') || {},
+  saveUsers: u => DB.set('lok_users', u),
+  leaderboard: () => DB.get('lok_lb') || [],
+  saveLB: lb => DB.set('lok_lb', lb),
+  history: (uid) => DB.get('lok_hist_' + uid) || [],
+  saveHistory: (uid, h) => DB.set('lok_hist_' + uid, h)
+};
+
+/* ══════════════════════════════════════════════
+   ── STATE ──
+══════════════════════════════════════════════ */
+let state = {
+  user: null,
+  selectedChapters: [],
+  quizQuestions: [],
+  quizIdx: 0,
+  quizScore: 0,
+  quizAnswers: [],
+  quizCorrect: 0,
+  quizWrong: 0,
+  quizSkipped: 0,
+  timerInterval: null,
+  timePerQ: 20,
+  timeLeft: 20,
+  lastExamConfig: null,
+  lbTab: 'all'
+};
+
+/* ══════════════════════════════════════════════
+   ── STARS ──
+══════════════════════════════════════════════ */
+(function createStars() {
+  const c = document.getElementById('starsContainer');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:${Math.random()*.7+.1};animation:twinkle ${Math.random()*3+2}s infinite alternate`;
+    c.appendChild(s);
+  }
+})();
+
+/* ══════════════════════════════════════════════
+   ── NOTIFICATION ──
+══════════════════════════════════════════════ */
+function notify(msg, color = '#22c55e') {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.style.borderColor = color;
+  el.style.display = 'block';
+  clearTimeout(notify._t);
+  notify._t = setTimeout(() => el.style.display = 'none', 2500);
+}
+
+/* ══════════════════════════════════════════════
+   ── SCREEN MANAGEMENT ──
+══════════════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'screen-leaderboard') renderLeaderboard();
+  if (id === 'screen-history') renderHistory();
+  if (id === 'screen-home') updateStats();
+}
+
+/* ══════════════════════════════════════════════
+   ── AUTH ──
+══════════════════════════════════════════════ */
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', (tab === 'login' ? 0 : 1) === i));
+  document.getElementById('loginForm').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? '' : 'none';
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  const users = DB.users();
+  if (!u || !p) { err.textContent = '⚠️ সব তথ্য দিন'; err.style.display = 'block'; return; }
+  if (!users[u]) { err.textContent = '⚠️ ইউজারনেম পাওয়া যায়নি'; err.style.display = 'block'; return; }
+  if (users[u].pass !== btoa(p)) { err.textContent = '⚠️ পাসওয়ার্ড ভুল'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  loginUser(users[u]);
+}
+
+function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const u = document.getElementById('regUser').value.trim();
+  const p = document.getElementById('regPass').value;
+  const err = document.getElementById('regErr');
+  if (!name || !u || !p) { err.textContent = '⚠️ সব তথ্য দিন'; err.style.display = 'block'; return; }
+  if (p.length < 6) { err.textContent = '⚠️ পাসওয়ার্ড কমপক্ষে ৬ অক্ষর'; err.style.display = 'block'; return; }
+  const users = DB.users();
+  if (users[u]) { err.textContent = '⚠️ এই ইউজারনেম আগেই নেওয়া হয়েছে'; err.style.display = 'block'; return; }
+  const userData = { id: u, name, username: u, pass: btoa(p), joinDate: Date.now() };
+  users[u] = userData;
+  DB.saveUsers(users);
+  err.style.display = 'none';
+  loginUser(userData);
+  notify('✅ স্বাগতম! অ্যাকাউন্ট তৈরি হয়েছে।');
+}
+
+function loginUser(user) {
+  state.user = user;
+  document.getElementById('topNav').style.display = 'flex';
+  document.getElementById('navAvatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('navName').textContent = user.name;
+  document.getElementById('homeWelcome').textContent = user.name;
+  renderChapters();
+  updateStats();
+  updateTeaserStats();
+  showScreen('screen-home');
+}
+
+function logout() {
+  state.user = null;
+  state.selectedChapters = [];
+  document.getElementById('topNav').style.display = 'none';
+  showScreen('screen-auth');
+}
+
+/* ══════════════════════════════════════════════
+   ── HOME / CHAPTERS ──
+══════════════════════════════════════════════ */
+function renderChapters() {
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = '';
+  QUESTION_DB.chapters.forEach(ch => {
+    const card = document.createElement('div');
+    card.className = 'chapter-card';
+    card.id = 'ch_' + ch.id;
+    card.innerHTML = `<div class="chapter-icon">${ch.icon}</div><div class="chapter-name">${ch.name}</div><div class="chapter-count">${ch.questions.length} প্রশ্ন</div>`;
+    card.onclick = () => toggleChapter(ch.id, card);
+    grid.appendChild(card);
+  });
+}
+
+function toggleChapter(id, el) {
+  el.classList.toggle('selected');
+  const idx = state.selectedChapters.indexOf(id);
+  if (idx > -1) state.selectedChapters.splice(idx, 1);
+  else state.selectedChapters.push(id);
+  updateChapterUI();
+}
+
+function updateChapterUI() {
+  const sel = state.selectedChapters;
+  const btn = document.getElementById('startExamBtn');
+  const info = document.getElementById('selectedChapters');
+  if (sel.length === 0) {
+    info.textContent = 'কোনো অধ্যায় সিলেক্ট করো নি';
+    btn.disabled = true; btn.style.opacity = '.5';
+  } else {
+    const names = sel.map(id => QUESTION_DB.chapters.find(c => c.id === id)?.name).join(', ');
+    info.textContent = `✅ বেছেছ: ${names}`;
+    btn.disabled = false; btn.style.opacity = '1';
+  }
+}
+
+function updateStats() {
+  if (!state.user) return;
+  const hist = DB.history(state.user.id);
+  document.getElementById('myTotalExams').textContent = hist.length;
+  if (hist.length > 0) {
+    const best = Math.max(...hist.map(h => h.pct));
+    const avg = Math.round(hist.reduce((a, h) => a + h.pct, 0) / hist.length);
+    document.getElementById('myBestScore').textContent = best + '%';
+    document.getElementById('myAvgScore').textContent = avg + '%';
+  }
+}
+
+function updateTeaserStats() {
+  const users = DB.users();
+  document.getElementById('totalUsers').textContent = Object.keys(users).length;
+  let total = 0;
+  QUESTION_DB.chapters.forEach(c => total += c.questions.length);
+  document.getElementById('totalQCount').textContent = total + '+';
+}
+
+/* ══════════════════════════════════════════════
+   ── QUIZ ENGINE ──
+══════════════════════════════════════════════ */
+function startExam() {
+  if (state.selectedChapters.length === 0) return;
+  const qCount = parseInt(document.getElementById('qCountSelect').value);
+  const timePer = parseInt(document.getElementById('timeSelect').value);
+
+  // Collect questions from selected chapters
+  let pool = [];
+  state.selectedChapters.forEach(id => {
+    const ch = QUESTION_DB.chapters.find(c => c.id === id);
+    if (ch) ch.questions.forEach(q => pool.push({ ...q, chapter: ch.name }));
+  });
+
+  // Shuffle and take qCount
+  pool.sort(() => Math.random() - 0.5);
+  state.quizQuestions = pool.slice(0, Math.min(qCount, pool.length));
+  state.quizIdx = 0;
+  state.quizScore = 0;
+  state.quizCorrect = 0;
+  state.quizWrong = 0;
+  state.quizSkipped = 0;
+  state.quizAnswers = [];
+  state.timePerQ = timePer;
+  state.lastExamConfig = { chapters: [...state.selectedChapters], qCount, timePer };
+
+  const chNames = state.selectedChapters.map(id => QUESTION_DB.chapters.find(c => c.id === id)?.name).join(', ');
+  document.getElementById('quizChapterLabel').textContent = chNames;
+
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.quizQuestions[state.quizIdx];
+  const total = state.quizQuestions.length;
+  const idx = state.quizIdx;
+
+  document.getElementById('qLabel').textContent = `প্রশ্ন ${idx + 1}`;
+  document.getElementById('quizProgress').textContent = `${idx + 1}/${total}`;
+  document.getElementById('quizScore').textContent = `✅ ${state.quizCorrect}`;
+  document.getElementById('quizProgressBar').style.width = ((idx / total) * 100) + '%';
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('explanationBox').style.display = 'none';
+
+  const opts = document.getElementById('optionsContainer');
+  opts.innerHTML = '';
+  const letters = ['ক', 'খ', 'গ', 'ঘ'];
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span>${o}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    opts.appendChild(btn);
+  });
+
+  // Timer
+  clearInterval(state.timerInterval);
+  state.timeLeft = state.timePerQ;
+  updateTimerUI();
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      timeOut();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const t = state.timeLeft;
+  const max = state.timePerQ;
+  const pct = t / max;
+  const r = 26;
+  const circ = 2 * Math.PI * r;
+  const color = t > max * 0.6 ? '#22c55e' : t > max * 0.3 ? '#f97316' : '#ef4444';
+
+  document.getElementById('timerNum').textContent = t;
+  document.getElementById('timerNum').style.color = color;
+  const fill = document.getElementById('timerCircle');
+  fill.style.stroke = color;
+  fill.style.strokeDashoffset = circ * (1 - pct);
+}
+
+function timeOut() {
+  state.quizSkipped++;
+  state.quizAnswers.push({ q: state.quizQuestions[state.quizIdx], selected: -1, correct: false });
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    if (i === state.quizQuestions[state.quizIdx].ans) b.classList.add('correct');
+    b.classList.add('disabled');
+    b.onclick = null;
+  });
+  if (state.quizQuestions[state.quizIdx].exp) {
+    document.getElementById('explanationText').textContent = state.quizQuestions[state.quizIdx].exp;
+    document.getElementById('explanationBox').style.display = '';
+  }
+  document.getElementById('nextBtn').style.display = '';
+  document.getElementById('nextBtn').textContent = state.quizIdx + 1 >= state.quizQuestions.length ? 'ফলাফল দেখো 🎉' : '⏭️ পরের প্রশ্ন';
+}
+
+function selectAnswer(idx, btn) {
+  clearInterval(state.timerInterval);
+  const q = state.quizQuestions[state.quizIdx];
+  const correct = idx === q.ans;
+
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === idx && !correct) b.classList.add('wrong');
+    b.classList.add('disabled');
+    b.onclick = null;
+  });
+
+  if (correct) state.quizCorrect++;
+  else state.quizWrong++;
+  state.quizAnswers.push({ q, selected: idx, correct });
+
+  if (q.exp) {
+    document.getElementById('explanationText').textContent = q.exp;
+    document.getElementById('explanationBox').style.display = '';
+  }
+
+  document.getElementById('nextBtn').style.display = '';
+  document.getElementById('nextBtn').textContent = state.quizIdx + 1 >= state.quizQuestions.length ? 'ফলাফল দেখো 🎉' : '➡️ পরের প্রশ্ন';
+}
+
+function nextQuestion() {
+  state.quizIdx++;
+  if (state.quizIdx >= state.quizQuestions.length) {
+    finishExam();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishExam() {
+  clearInterval(state.timerInterval);
+  const total = state.quizQuestions.length;
+  const correct = state.quizCorrect;
+  const pct = Math.round((correct / total) * 100);
+
+  // Save to leaderboard
+  const lb = DB.leaderboard();
+  lb.push({
+    uid: state.user.id,
+    name: state.user.name,
+    username: state.user.username,
+    score: correct,
+    total,
+    pct,
+    chapters: state.selectedChapters.map(id => QUESTION_DB.chapters.find(c => c.id === id)?.name).join(', '),
+    date: Date.now()
+  });
+  lb.sort((a, b) => b.pct - a.pct);
+  DB.saveLB(lb.slice(0, 100));
+
+  // Save history
+  const hist = DB.history(state.user.id);
+  hist.unshift({ score: correct, total, pct, chapters: state.lastExamConfig.chapters.map(id => QUESTION_DB.chapters.find(c => c.id === id)?.name).join(', '), date: Date.now() });
+  DB.saveHistory(state.user.id, hist.slice(0, 50));
+
+  // Show result
+  const rank = getRank(pct);
+  const emojis = ['😞','😐','🙂','😊','😄','🤩'];
+  const eIdx = Math.min(Math.floor(pct / 20), 5);
+
+  document.getElementById('resultEmoji').textContent = emojis[eIdx];
+  document.getElementById('resultName').textContent = state.user.name;
+  document.getElementById('resultScore').innerHTML = `${correct}<span style="font-size:1.5rem;color:var(--muted)">/${total}</span>`;
+  document.getElementById('resultMeta').textContent = `${pct}% সঠিক • ${state.selectedChapters.map(id => QUESTION_DB.chapters.find(c => c.id === id)?.name).join(', ')}`;
+  document.getElementById('resultBar').style.width = pct + '%';
+  document.getElementById('resultBar').style.background = rank.color;
+  document.getElementById('resultRankBadge').innerHTML = `<span class="badge" style="background:${rank.bg};color:${rank.color};font-size:1rem;padding:8px 18px">${rank.label}</span>`;
+  document.getElementById('rCorrect').textContent = state.quizCorrect;
+  document.getElementById('rWrong').textContent = state.quizWrong;
+  document.getElementById('rSkipped').textContent = state.quizSkipped;
+
+  // Review wrong answers
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  const wrongs = state.quizAnswers.filter(a => !a.correct);
+  if (wrongs.length === 0) {
+    reviewList.innerHTML = '<p style="color:var(--green);font-weight:700">🎉 সব সঠিক! অসাধারণ!</p>';
+  } else {
+    wrongs.forEach((a, i) => {
+      const div = document.createElement('div');
+      div.style.cssText = 'background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:12px;margin-bottom:8px';
+      const correctAns = a.q.opts[a.q.ans];
+      const yourAns = a.selected >= 0 ? a.q.opts[a.selected] : 'বাদ দিয়েছ';
+      div.innerHTML = `<p style="font-weight:600;font-size:.88rem;margin-bottom:6px">${i+1}. ${a.q.q}</p>
+        <p style="font-size:.8rem;color:#fca5a5">❌ তোমার: ${yourAns}</p>
+        <p style="font-size:.8rem;color:#86efac">✅ সঠিক: ${correctAns}</p>
+        ${a.q.exp ? `<p style="font-size:.77rem;color:var(--muted);margin-top:4px">💡 ${a.q.exp}</p>` : ''}`;
+      reviewList.appendChild(div);
+    });
+  }
+
+  // Confetti for high score
+  if (pct >= 70) {
+    for (let i = 0; i < 15; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `left:${Math.random()*100}%;top:-20px;background:${['#FFD700','#ff6b6b','#4ecdc4','#63b3ed','#86efac'][i%5]};animation-delay:${Math.random()*.8}s`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3500);
+    }
+  }
+
+  updateStats();
+  showScreen('screen-result');
+}
+
+function getRank(pct) {
+  if (pct === 100) return { label: '🏆 পারফেক্ট!', color: '#FFD700', bg: 'rgba(251,191,36,.15)' };
+  if (pct >= 80) return { label: '🌟 অসাধারণ', color: '#22c55e', bg: 'rgba(34,197,94,.15)' };
+  if (pct >= 60) return { label: '👍 ভালো', color: '#3b82f6', bg: 'rgba(59,130,246,.15)' };
+  if (pct >= 40) return { label: '📖 চেষ্টা করো', color: '#f97316', bg: 'rgba(249,115,22,.15)' };
+  return { label: '💪 আরও পড়ো', color: '#ef4444', bg: 'rgba(239,68,68,.15)' };
+}
+
+function confirmQuit() {
+  if (confirm('পরীক্ষা ছেড়ে যাবে?')) {
+    clearInterval(state.timerInterval);
+    showScreen('screen-home');
+  }
+}
+
+function retakeExam() {
+  if (state.lastExamConfig) {
+    state.selectedChapters = state.lastExamConfig.chapters;
+    document.querySelectorAll('.chapter-card').forEach(c => {
+      const id = c.id.replace('ch_', '');
+      c.classList.toggle('selected', state.selectedChapters.includes(id));
+    });
+    document.getElementById('qCountSelect').value = state.lastExamConfig.qCount;
+    document.getElementById('timeSelect').value = state.lastExamConfig.timePer;
+    updateChapterUI();
+    startExam();
+  } else {
+    showScreen('screen-home');
+  }
+}
+
+/* ══════════════════════════════════════════════
+   ── LEADERBOARD ──
+══════════════════════════════════════════════ */
+function lbTab(tab) {
+  state.lbTab = tab;
+  document.querySelectorAll('#screen-leaderboard .tab').forEach((t, i) => {
+    t.classList.toggle('active', ['all','week','me'][i] === tab);
+  });
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  let lb = DB.leaderboard();
+  if (state.lbTab === 'week') {
+    const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+    lb = lb.filter(e => e.date > weekAgo);
+  } else if (state.lbTab === 'me' && state.user) {
+    lb = lb.filter(e => e.uid === state.user.id);
+  }
+
+  const list = document.getElementById('leaderboardList');
+  list.innerHTML = '';
+  if (lb.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>এখনো কোনো স্কোর নেই!</p></div>';
+    return;
+  }
+  const medals = ['🥇','🥈','🥉'];
+  lb.forEach((e, i) => {
+    const isMe = state.user && e.uid === state.user.id;
+    const rank = getRank(e.pct);
+    const div = document.createElement('div');
+    div.className = `lb-row${i===0?' top1':i===1?' top2':i===2?' top3':''}`;
+    div.style.animationDelay = (i * 0.04) + 's';
+    if (isMe) div.style.border = '2px solid var(--blue)';
+    div.innerHTML = `
+      <div class="lb-rank">${i < 3 ? medals[i] : '#'+(i+1)}</div>
+      <div class="lb-info">
+        <div class="lb-name">${e.name} ${isMe ? '<span style="color:var(--blue);font-size:.75rem">(তুমি)</span>' : ''}</div>
+        <div class="lb-meta">${e.chapters} • ${new Date(e.date).toLocaleDateString('bn-BD')}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="lb-score">${e.score}/${e.total}</div>
+        <span class="badge" style="background:${rank.bg};color:${rank.color}">${e.pct}%</span>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   ── HISTORY ──
+══════════════════════════════════════════════ */
+function renderHistory() {
+  if (!state.user) return;
+  const hist = DB.history(state.user.id);
+  const list = document.getElementById('historyList');
+  list.innerHTML = '';
+  if (hist.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>এখনো কোনো পরীক্ষা দাও নি!</p></div>';
+    return;
+  }
+  hist.forEach((h, i) => {
+    const rank = getRank(h.pct);
+    const div = document.createElement('div');
+    div.className = 'lb-row';
+    div.style.animationDelay = (i * 0.04) + 's';
+    div.innerHTML = `
+      <div style="font-size:2rem">${h.pct===100?'🏆':h.pct>=80?'🌟':h.pct>=60?'👍':'📖'}</div>
+      <div class="lb-info">
+        <div class="lb-name">${h.chapters}</div>
+        <div class="lb-meta">${new Date(h.date).toLocaleDateString('bn-BD')}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="lb-score">${h.score}/${h.total}</div>
+        <span class="badge" style="background:${rank.bg};color:${rank.color}">${h.pct}%</span>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   ── INIT ──
+══════════════════════════════════════════════ */
+updateTeaserStats();
+showScreen('screen-auth');
+</script>
+</body>
+</html>
